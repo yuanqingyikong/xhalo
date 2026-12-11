@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">拾光印迹</title>
+  <rect x="3" y="3" width="66" height="66" rx="18" fill="#137186"/>
+  <g fill="none" stroke="#F4FCFD" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 21H27a5 5 0 0 0-5 5v25a5 5 0 0 0 5 5h17l13-13V34"/>
+    <path d="M44 55v-7a5 5 0 0 1 5-5h7"/>
+  </g>
+  <circle cx="55" cy="21" r="5.6" fill="#E3C98D"/>
+</svg>

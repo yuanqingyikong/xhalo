@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="5 4 62 66" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">拾光印迹</title>
+  <style>
+    .glass { stroke: #2289A0; stroke-width: 5.8; }
+    .imprint { fill: #B8903F; }
+  </style>
+  <path class="glass" fill="none" stroke-linecap="round" stroke-linejoin="round"
+        d="M17 12h38M22 12v5c0 9 5 14 14 19 8.2 4.6 13.2 9.5 13.9 15.5M50 12v5c0 9-5 14-14 19-8.5 4.7-14 10.2-14 19v4h12"/>
+  <circle class="imprint" cx="51" cy="61" r="5.4"/>
+</svg>
