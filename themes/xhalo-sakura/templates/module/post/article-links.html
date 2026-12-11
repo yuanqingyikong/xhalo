@@ -1,0 +1,26 @@
+<th:block xmlns:th="https://www.thymeleaf.org" th:fragment="links(post)"
+          th:with="hasTopics=${not #lists.isEmpty(post.categories) or not #lists.isEmpty(post.tags)},
+                   showComments=${post.spec.allowComment != false and site.comment?.enable != false
+                                  and !theme.config.others.keep_record_mode and pluginFinder.available('PluginCommentWidget')}">
+  <div class="xhalo-article-links" th:if="${hasTopics or showComments or theme.config.post?.post_share}">
+    <nav class="xhalo-article-topics" aria-label="文章分类和标签" th:if="${hasTopics}">
+      <a class="xhalo-article-chip" th:each="category : ${post.categories}"
+         th:href="@{${category.status.permalink}}">
+        <span class="xhalo-chip-symbol xhalo-chip-category" aria-hidden="true"></span>
+        <span th:text="${category.spec.displayName}"></span>
+      </a>
+      <a class="xhalo-article-chip" th:each="tag : ${post.tags}" rel="tag"
+         th:href="@{${tag.status.permalink}}">
+        <span class="xhalo-chip-symbol xhalo-chip-tag" aria-hidden="true"></span>
+        <span th:text="${tag.spec.displayName}"></span>
+      </a>
+    </nav>
+    <div class="xhalo-article-actions" th:if="${showComments or theme.config.post?.post_share}">
+      <th:block th:replace="~{module/sharelike :: sharelike(${post})}" />
+      <a class="xhalo-article-chip" th:if="${showComments}" href="#comments">
+        <span class="xhalo-chip-symbol xhalo-chip-comments" aria-hidden="true"></span>
+        <span th:text="|${post.stats?.comment ?: 0} 留言|"></span>
+      </a>
+    </div>
+  </div>
+</th:block>

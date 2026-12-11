@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: layout(_title = ~{::title}, _header = ~{::header}, _content = ~{::content})}">
+<th:block th:fragment="title" th:text="${post.spec.title + ' | ' + site.title}"></th:block>
+
+<th:block th:fragment="header">
+  <div class="post-header xhalo-article-hero">
+    <th:block th:replace="~{macro/page-header :: page-header(extension = ${post}, frontCover = ${post.spec.cover ?: theme.config.post?.default_article_cover}, headerTitle = ~{::headerTitle})}" />
+  </div>
+</th:block>
+
+<th:block th:fragment="headerTitle">
+  <h1 th:text="${post.spec.title}"></h1>
+</th:block>
+
+<th:block th:fragment="content">
+  <div class="xhalo-article-layout">
+    <xhalo-article-toc class="xhalo-article-outline" hidden
+                       th:if="${theme.config.post?.post_toc != false and #annotations.getOrDefault(post, 'toc', true)}"
+                       th:attr="data-depth=${theme.config.post?.toc_depth ?: 0}">
+      <details>
+        <summary>文章目录</summary>
+        <nav aria-label="文章章节">
+          <ol class="xhalo-toc-list"></ol>
+        </nav>
+      </details>
+    </xhalo-article-toc>
+
+    <div class="xhalo-reading-column">
+      <div id="primary" class="content-area">
+        <div class="xhalo-reading-card">
+          <th:block th:with="published=${post.spec.publishTime ?: post.metadata.creationTimestamp}">
+            <div class="xhalo-reading-meta" th:if="${published != null}">
+              <time class="xhalo-reading-date" itemprop="datePublished" title="发布日期"
+                    th:datetime="${published}"
+                    th:text="${#temporals.format(published, 'yyyy-MM-dd')}"></time>
+            </div>
+          </th:block>
+          <th:block th:replace="~{macro/content-post :: content-post(${post})}" />
+        </div>
+        <th:block th:replace="~{module/post-pagination :: post-nextprev(${post})}" />
+      </div>
+      <th:block th:replace="~{module/comment :: comment(group = 'content.halo.run', kind = 'Post', name = ${post.metadata.name})}" />
+    </div>
+  </div>
+</th:block>
+</html>

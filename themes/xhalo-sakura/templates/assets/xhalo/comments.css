@@ -1,0 +1,403 @@
+.xhalo-comments {
+  --halo-cw-primary-1-color: var(--xhalo-accent);
+  --halo-cw-primary-2-color: color-mix(in srgb, var(--xhalo-accent) 55%, var(--xhalo-surface));
+  --halo-cw-primary-3-color: var(--xhalo-wash);
+  --halo-cw-primary-contrast-color: var(--xhalo-action-text);
+  --halo-cw-text-1-color: var(--xhalo-ink);
+  --halo-cw-text-2-color: var(--xhalo-muted);
+  --halo-cw-text-3-color: var(--xhalo-muted);
+  --halo-cw-muted-1-color: var(--xhalo-line);
+  --halo-cw-muted-2-color: var(--xhalo-line);
+  --halo-cw-muted-3-color: var(--xhalo-wash);
+  --halo-cw-base-rounded: 12px;
+  --halo-cw-avatar-rounded: 50%;
+  --halo-cw-base-font-size: 1rem;
+  --halo-cw-base-font-family: var(--xhalo-reading-font, ui-sans-serif, "Microsoft YaHei", sans-serif);
+  --xhalo-comment-field: color-mix(in srgb, var(--xhalo-surface) 65%, var(--xhalo-page-bg));
+  --xhalo-comment-field-line: color-mix(in srgb, var(--xhalo-muted) 24%, var(--xhalo-surface));
+  --xhalo-reply-line: color-mix(in srgb, var(--xhalo-accent) 36%, var(--xhalo-line));
+  display: block;
+}
+
+.dark .xhalo-comments {
+  color-scheme: dark;
+}
+
+.xhalo-comments:has(comment-widget) {
+  margin-block: 34px 0;
+  padding: clamp(18px, 4vw, 34px);
+  border: 1px solid var(--halo-cw-muted-2-color);
+  border-radius: 20px;
+  background: var(--xhalo-surface);
+}
+
+.xhalo-comment-heading {
+  display: none;
+}
+
+.xhalo-comments:has(comment-widget) > .xhalo-comment-heading {
+  display: block;
+  margin: 0 0 clamp(18px, 3.5vw, 32px);
+  text-align: center;
+  color: var(--halo-cw-text-1-color);
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  line-height: 1.3;
+}
+
+.xhalo-reading-column .xhalo-comments:has(comment-widget) {
+  margin-block-start: clamp(12px, 1.7vw, 20px);
+  border-color: color-mix(in srgb, var(--xhalo-line) 45%, var(--xhalo-surface));
+  border-radius: 16px;
+  box-shadow: var(--post-list-thumb-box-shadow);
+}
+
+.xhalo-reading-column .xhalo-comment-heading {
+  font-size: clamp(1.2rem, 2.1vw, 1.45rem);
+}
+
+/* These selectors run inside the corresponding Halo widget shadow roots. */
+:host(base-form) .form {
+  gap: 12px;
+}
+
+:host(base-form) .form-inputs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+:host(base-form) .form-inputs input {
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-color: var(--xhalo-comment-field-line);
+  background: var(--xhalo-comment-field);
+  font-size: 1rem;
+}
+
+:host(base-form) .form-inputs input::placeholder {
+  color: var(--halo-cw-text-3-color);
+}
+
+:host(base-form) .form-inputs input:focus,
+:host(comment-editor) div:has(> #editor-container):focus-within {
+  border-color: var(--xhalo-accent);
+}
+
+:host(base-form) .form-login-link {
+  display: none;
+}
+
+:host(base-form) .form:has(.form__footer > .form-login) > comment-editor,
+:host(base-form) .form__footer:has(> .form-login) > :is(.form-login, .form-actions) {
+  display: none;
+}
+
+:host(base-form) .form__footer:has(> .form-login) > .xhalo-comment-guest-disabled {
+  display: block;
+  color: var(--halo-cw-text-2-color);
+}
+
+/* Keep keyboard focus aligned with the visual field order. */
+@supports (reading-flow: flex-visual) {
+  :host(base-form) .form { reading-flow: flex-visual; }
+  :host(base-form) .form-inputs { order: -1; }
+}
+
+:host(base-form) .form-submit {
+  min-width: 6.5rem;
+  min-height: 44px;
+  color: var(--halo-cw-primary-contrast-color);
+  font-weight: 700;
+}
+
+:host(comment-editor) div:has(> #editor-container) {
+  border-color: var(--xhalo-comment-field-line);
+  background: var(--xhalo-comment-field);
+}
+
+:host(comment-editor) .tiptap {
+  min-block-size: 9rem;
+  color: var(--halo-cw-text-1-color);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+:host(comment-editor) #editor-container + ul {
+  border-top: 1px solid var(--halo-cw-muted-2-color);
+}
+
+:host(comment-list) .comment-stats {
+  margin: 0;
+  color: var(--xhalo-accent);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+:host(comment-list) .comment-list-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 8px;
+  margin-block-start: 24px;
+}
+
+:host(comment-list) .comment-list-main > :not(.comment-stats, .xhalo-comment-tools) {
+  grid-column: 1 / -1;
+}
+
+:host(comment-list) .comment-list {
+  margin-block-start: 8px;
+  padding-block-start: 4px;
+  border-block-start: 1px solid var(--halo-cw-muted-2-color);
+}
+
+:host(comment-list) .comment-list > comment-item {
+  display: block;
+}
+
+:host(comment-list) .comment-list > comment-item + comment-item {
+  border-block-start: 1px solid var(--halo-cw-muted-2-color);
+}
+
+.xhalo-comment-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.xhalo-comment-tools button, .xhalo-comment-search button, .xhalo-reply-toggle {
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  min-block-size: 32px;
+  padding-inline: 5px;
+  color: var(--xhalo-accent);
+  cursor: pointer;
+  font: inherit;
+}
+
+.xhalo-comment-tools [data-sort]:not([aria-pressed="true"]) { color: var(--halo-cw-text-3-color); }
+.xhalo-comment-tools [aria-pressed="true"] { font-weight: 700; }
+.xhalo-comment-tools button:hover, .xhalo-comment-search button:hover, .xhalo-reply-toggle:hover { background: var(--xhalo-wash); }
+
+.xhalo-comment-icon {
+  display: inline-block;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  vertical-align: middle;
+}
+
+.xhalo-comment-search {
+  display: flex;
+  gap: 8px;
+  max-inline-size: 460px;
+  margin-block: 8px 2px;
+  margin-inline-start: auto;
+  inline-size: 100%;
+}
+
+.xhalo-comment-search[hidden], .xhalo-comment-status:empty { display: none; }
+
+.xhalo-comment-search input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 5px 9px;
+  border: 1px solid var(--xhalo-comment-field-line);
+  border-radius: 6px;
+  background: var(--xhalo-comment-field);
+  color: var(--xhalo-ink);
+  font: inherit;
+}
+
+.xhalo-comment-status { margin: 6px 0; color: var(--halo-cw-text-3-color); font-size: .875em; }
+
+:host(base-comment-item) .item-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+}
+
+:host(base-comment-item) .item-content { grid-column: 1 / -1; grid-row: 2; }
+:host(base-comment-item) .item-actions { grid-column: 2; grid-row: 1; margin-block-start: 0; gap: 4px; }
+:host(base-comment-item) slot[name="footer"] { display: contents; }
+:host(base-comment-item) ::slotted([slot="footer"]) { grid-column: 1 / -1; min-inline-size: 0; }
+:host(comment-link) time { white-space: nowrap; font-size: .875rem; font-variant-numeric: tabular-nums; }
+
+:host(base-comment-item) user-avatar[data-xhalo-guest-replaced] { display: none; }
+
+.xhalo-guest-avatar {
+  position: relative;
+  display: inline-grid;
+  inline-size: var(--halo-cw-avatar-size, 2.25em);
+  block-size: var(--halo-cw-avatar-size, 2.25em);
+  overflow: hidden;
+  place-items: center;
+  border-radius: var(--halo-cw-avatar-rounded, 50%);
+  background: var(--xhalo-wash);
+  box-shadow: 0 0 0 1px var(--xhalo-reply-line);
+  vertical-align: middle;
+}
+
+.xhalo-guest-avatar-pattern {
+  display: grid;
+  inline-size: 67%;
+  block-size: 67%;
+  grid: repeat(5, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.xhalo-guest-avatar-pattern > span { border-radius: 22%; }
+.xhalo-guest-avatar-pattern [data-tone="1"] { background: color-mix(in srgb, var(--xhalo-accent) 32%, var(--xhalo-surface)); }
+.xhalo-guest-avatar-pattern [data-tone="2"] { background: color-mix(in srgb, var(--xhalo-accent) 65%, var(--xhalo-surface)); }
+.xhalo-guest-avatar-pattern [data-tone="3"] { background: var(--xhalo-accent); }
+
+.xhalo-guest-avatar img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.xhalo-guest-avatar[data-photo="ready"] .xhalo-guest-avatar-pattern { visibility: hidden; }
+.xhalo-guest-avatar[data-photo="ready"] img { visibility: visible; }
+.xhalo-guest-avatar:focus-visible { outline: 2px solid var(--xhalo-accent); outline-offset: 3px; }
+
+.xhalo-comment-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 30px;
+  min-block-size: 32px;
+  gap: 2px;
+  margin: 0;
+  padding-inline: 3px;
+  border-radius: 6px;
+  color: var(--xhalo-accent);
+  cursor: pointer;
+}
+
+.xhalo-comment-action:hover, .xhalo-comment-action[aria-pressed="true"] { background: var(--xhalo-wash); }
+.xhalo-comment-action .icon-button-icon > i { display: none; }
+.xhalo-comment-reply.reply-button .icon-button-text, .xhalo-native-thread-toggle { display: none; }
+.xhalo-comment-reply[data-reply-count]::after { content: attr(data-reply-count); font-size: .75rem; }
+.xhalo-reply-toggle { margin-block: 4px; font-size: .875rem; }
+
+:is(.xhalo-comment-tools button, .xhalo-comment-search input, .xhalo-comment-search button,
+  .xhalo-comment-action, .xhalo-reply-toggle):focus-visible {
+  outline: 2px solid var(--xhalo-accent);
+  outline-offset: 2px;
+}
+
+:host(comment-content) .content img:not([data-emoji], [class*="emoji"]) {
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: min(100%, 20rem);
+  max-block-size: 20rem;
+  margin-block: 4px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--xhalo-comment-field-line);
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+:host(comment-content) .content img:focus-visible,
+:host(comment-replies) .replies-next-button:focus-visible {
+  outline: 2px solid var(--xhalo-accent);
+  outline-offset: 3px;
+}
+
+:host(comment-replies) .replies-list {
+  --xhalo-reply-indent: clamp(10px, 2.2vw, 18px);
+  margin-block-start: 12px;
+  margin-inline-start: 2px;
+  padding-inline-start: var(--xhalo-reply-indent);
+  border-inline-start: 2px solid var(--xhalo-reply-line);
+}
+
+:host(comment-replies) .replies-list > reply-item {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+
+:host(comment-replies) .replies-list > reply-item + reply-item {
+  border-block-start: 1px solid var(--xhalo-comment-field-line);
+}
+
+:host(comment-replies) .replies-list > reply-item::before {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline-end: 100%;
+  inline-size: var(--xhalo-reply-indent);
+  border-block-start: 1px solid var(--xhalo-reply-line);
+  content: "";
+  pointer-events: none;
+}
+
+:host(comment-replies) .replies-next {
+  justify-content: flex-start;
+  margin-block: 10px 4px;
+}
+
+:host(comment-replies) .replies-next-button {
+  min-block-size: 34px;
+  padding-inline: 12px;
+  border: 1px solid var(--xhalo-reply-line);
+  border-radius: 8px;
+  background: var(--xhalo-wash);
+  color: var(--xhalo-accent);
+}
+
+:host(reply-item) .quote-badge {
+  max-inline-size: 100%;
+  background: var(--xhalo-wash);
+  color: var(--xhalo-accent);
+  overflow-wrap: anywhere;
+}
+
+:host(reply-item) .quote-badge:hover {
+  color: var(--xhalo-ink);
+}
+
+@media (min-width: 601px) {
+  :host(base-form[data-xhalo-main-form]) .form:has(.form-inputs) {
+    position: relative;
+    box-sizing: border-box;
+    padding-inline-start: 58px;
+  }
+
+  :host(base-form[data-xhalo-main-form]) .form:has(.form-inputs)::before {
+    position: absolute;
+    inset-block-start: 1px;
+    inset-inline-start: 2px;
+    width: 42px;
+    height: 42px;
+    box-sizing: border-box;
+    border: 2px solid var(--xhalo-surface);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--xhalo-gold);
+    background:
+      radial-gradient(circle at 50% 35%, var(--xhalo-action-text) 16%, transparent 18%),
+      radial-gradient(ellipse 36% 21% at 50% 72%, var(--xhalo-action-text) 97%, transparent),
+      var(--xhalo-accent);
+    content: "";
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .xhalo-comments:has(comment-widget) { padding: 18px 14px; }
+  .xhalo-comment-tools { gap: 0 2px; }
+  .xhalo-comment-tools button { padding-inline: 3px; }
+  .xhalo-comment-action { min-inline-size: 27px; }
+  :host(base-comment-item) .item-main { column-gap: 3px; }
+  :host(base-form) .form-inputs { grid-template-columns: 1fr; }
+  :host(base-form) .form-actions { padding-inline-end: 40px; }
+  :host(comment-editor) .tiptap { min-block-size: 7rem; }
+}

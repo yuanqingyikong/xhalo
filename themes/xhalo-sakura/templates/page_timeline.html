@@ -1,0 +1,45 @@
+<!-- Template Name: 时光轴 -->
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: layout(_title = ~{::title}, _header = null, _content = ~{::content})}">
+<th:block th:fragment="title">
+  <th:block th:text="|${singlePage.spec.title} · ${site.title}|" />
+</th:block>
+
+<th:block th:fragment="content">
+  <xhalo-timeline class="xhalo-page xhalo-timeline"
+                  th:with="posts=${postFinder.list({page: 1, size: 80, sort: {'spec.publishTime,desc'}})},
+                           milestones=${theme.config.xhalo_pages?.milestones}">
+    <header class="xhalo-page-header">
+      <h1 th:text="${singlePage.spec.title}">时光轴</h1>
+      <nav class="xhalo-years" data-year-links aria-label="跳转到年份" hidden></nav>
+    </header>
+
+    <ol class="xhalo-timeline-list" data-timeline-list>
+      <li class="xhalo-event xhalo-milestone" th:each="event : ${milestones}"
+          th:if="${!#strings.isEmpty(event.date) and !#strings.isEmpty(event.title)}"
+          th:attr="data-date=${event.date}">
+        <time th:attr="datetime=${event.date}" th:text="${event.date}"></time>
+        <div class="xhalo-event-body">
+          <span class="xhalo-event-type">里程碑</span>
+          <h2 th:text="${event.title}"></h2>
+          <p th:if="${!#strings.isEmpty(event.description)}" th:text="${event.description}"></p>
+        </div>
+      </li>
+      <li class="xhalo-event" th:each="post : ${posts.items}"
+          th:if="${post.spec.visible == null or post.spec.visible.name() == 'PUBLIC'}"
+          th:with="date=${#temporals.format(post.spec.publishTime ?: post.metadata.creationTimestamp, 'yyyy-MM-dd')}"
+          th:attr="data-date=${date}">
+        <time th:attr="datetime=${date}" th:text="${date}"></time>
+        <div class="xhalo-event-body">
+          <h2><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}"></a></h2>
+        </div>
+      </li>
+    </ol>
+    <p class="xhalo-empty" data-timeline-empty
+       th:attr="hidden=${!#lists.isEmpty(milestones) or !#lists.isEmpty(posts.items) ? 'hidden' : null}">还没有可展示的记录。</p>
+    <a class="xhalo-action xhalo-archives" th:if="${posts.hasNext}"
+       th:href="@{/archives}">查看完整文章归档</a>
+  </xhalo-timeline>
+</th:block>
+</html>

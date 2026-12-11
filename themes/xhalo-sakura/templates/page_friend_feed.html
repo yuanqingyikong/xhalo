@@ -1,0 +1,51 @@
+<!-- Template Name: 友链动态 -->
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: layout(_title = ~{::title}, _header = null, _content = ~{::content})}">
+<th:block th:fragment="title">
+  <th:block th:text="|${singlePage.spec.title} · ${site.title}|" />
+</th:block>
+
+<th:block th:fragment="content">
+  <xhalo-friend-feed class="xhalo-page xhalo-feed"
+      th:with="installed=${#ctx.containsVariable('linkFeedFinder')},
+               feed=${installed ? linkFeedFinder.list({limit: 12}) : null}"
+      th:attr="data-endpoint=@{/apis/api.link.halo.run/v1alpha1/linkfeeds}, data-before=${feed?.nextBeforePublishedAt}, data-cursor=${feed?.nextBeforeId}">
+    <header class="xhalo-feed-header">
+      <h1 th:text="${singlePage.spec.title}">友链动态</h1>
+      <p>
+        朋友们最近发布的文章。
+        <a class="xhalo-feed-back" th:if="${#ctx.containsVariable('linkFinder')}" th:href="@{/links}">查看友链 <span aria-hidden="true">→</span></a>
+      </p>
+    </header>
+
+    <div class="xhalo-feed-list" data-feed-list>
+      <th:block th:each="item : ${feed?.items}">
+        <th:block th:replace="~{::entry(${item})}" />
+      </th:block>
+    </div>
+    <p class="xhalo-empty" th:if="${feed == null or #lists.isEmpty(feed.items)}">暂时没有新的友链动态。</p>
+
+    <div class="xhalo-feed-more" th:if="${feed?.hasNext}">
+      <button class="xhalo-action" type="button" data-feed-more hidden>加载更多</button>
+    </div>
+    <p class="xhalo-feed-status" data-feed-status role="status" hidden></p>
+    <template data-feed-template><th:block th:replace="~{::entry(null)}" /></template>
+  </xhalo-friend-feed>
+</th:block>
+
+<article class="xhalo-feed-entry" th:fragment="entry(item)"
+         th:with="address=${item?.url},
+                  hasLink=${address != null and address matches '(?i)https?://[^\s]+'},
+                  date=${item?.publishedAt?.toString()}">
+  <time class="xhalo-feed-date" data-feed-date th:attr="datetime=${date}"
+        th:text="${date != null ? #strings.substring(date, 0, 10) : ''}" th:hidden="${date == null}"></time>
+  <div class="xhalo-feed-copy">
+    <p class="xhalo-feed-source" data-feed-source th:text="${item?.author}" th:hidden="${#strings.isEmpty(item?.author)}"></p>
+    <h2 class="xhalo-feed-title">
+      <a data-feed-title th:href="${hasLink ? address : null}" th:text="${item?.title ?: '无标题文章'}"></a>
+    </h2>
+    <p class="xhalo-feed-excerpt" data-feed-excerpt th:text="${item?.summary}" th:hidden="${#strings.isEmpty(item?.summary)}"></p>
+  </div>
+</article>
+</html>

@@ -1,0 +1,245 @@
+<th:block th:fragment="content-links">
+  <xhalo-links
+    class="xhalo-page xhalo-links"
+    th:with="
+      hasLinks=${pluginFinder != null and pluginFinder.available('PluginLinks') and #ctx.containsVariable('linkFinder')},
+      groups=${hasLinks ? linkFinder.groupBy() : null},
+      hasFeed=${#ctx.containsVariable('linkFeedFinder')},
+      feed=${hasFeed ? linkFeedFinder.list({limit: 6}) : null},
+      cfg=${theme.config.xhalo_links},
+      motto=${cfg?.motto != null ? cfg.motto : '在时光的海岸边，拾起彼此亮着的灯火。'},
+      feedUrl=${!#strings.isEmpty(cfg?.feed_url) ? cfg.feed_url : '/friend-feed'},
+      cardName=${!#strings.isEmpty(cfg?.card_name) ? cfg.card_name : (site.title ?: '拾光印迹')},
+      cardUrl=${!#strings.isEmpty(site.url) ? site.url : ''},
+      cardAvatar=${!#strings.isEmpty(cfg?.card_avatar) ? cfg.card_avatar : (site.logo ?: site.favicon ?: '')},
+      cardDesc=${!#strings.isEmpty(cfg?.card_desc) ? cfg.card_desc : (site.subtitle ?: '记录光影、技术与生活的印迹')},
+      contactEmail=${cfg?.contact_email}
+    "
+    th:attr="
+      data-card-name=${cardName},
+      data-card-url=${cardUrl},
+      data-card-avatar=${cardAvatar},
+      data-card-desc=${cardDesc}
+    "
+  >
+    <header class="xhalo-links-banner">
+      <div class="xhalo-links-banner-copy">
+        <p class="xhalo-links-eyebrow">LIGHTHOUSE &amp; LETTERS</p>
+        <p class="xhalo-links-motto" th:if="${!#strings.isEmpty(motto)}" th:text="${motto}"></p>
+      </div>
+      <div class="xhalo-links-banner-stats" th:if="${hasLinks}">
+        <div class="xhalo-links-stat">
+          <strong data-links-total>0</strong>
+          <span>座灯塔</span>
+        </div>
+        <button type="button" class="xhalo-links-roam" data-links-random>
+          <span class="xhalo-links-roam-dot" aria-hidden="true"></span>
+          随机登岛
+        </button>
+      </div>
+    </header>
+
+    <th:block th:if="${hasLinks}">
+      <div class="xhalo-links-toolbar" data-links-toolbar>
+        <div class="xhalo-links-filters" role="group" aria-label="按分组筛选友链" data-links-filters>
+          <button type="button" class="xhalo-links-tab" data-group-filter="all" aria-pressed="true">
+            全部
+          </button>
+          <th:block th:each="group : ${groups}" th:if="${not #lists.isEmpty(group.links)}">
+            <button
+              type="button"
+              class="xhalo-links-tab"
+              th:attr="data-group-filter=${group.metadata.name}"
+              aria-pressed="false"
+            >
+              <span th:text="${!#strings.isEmpty(group.spec.displayName) ? group.spec.displayName : '同行者'}">同行者</span>
+              <span class="xhalo-links-tab-count" th:text="${#lists.size(group.links)}">0</span>
+            </button>
+          </th:block>
+        </div>
+        <label class="xhalo-links-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" placeholder="搜站点、简介或域名…" autocomplete="off" data-links-search />
+        </label>
+      </div>
+
+      <div class="xhalo-links-groups" data-links-groups>
+        <th:block th:each="group : ${groups}" th:if="${not #lists.isEmpty(group.links)}">
+          <section class="xhalo-links-group" th:attr="data-group-section=${group.metadata.name}">
+            <header class="xhalo-links-group-head">
+              <h2 class="xhalo-links-heading" th:text="${!#strings.isEmpty(group.spec.displayName) ? group.spec.displayName : '同行者'}">同行者</h2>
+              <span class="xhalo-links-group-line" aria-hidden="true"></span>
+              <span class="xhalo-links-group-count" th:text="|${#lists.size(group.links)} 位|">0 位</span>
+            </header>
+            <div class="xhalo-links-grid">
+              <a
+                class="xhalo-link-card"
+                th:each="link : ${group.links}"
+                th:href="${link.spec.url}"
+                th:title="${link.spec.displayName}"
+                th:attr="data-group=${group.metadata.name},data-url=${link.spec.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="xhalo-link-avatar">
+                  <img
+                    th:if="${!#strings.isEmpty(link.spec.logo)}"
+                    th:src="${link.spec.logo}"
+                    th:alt="${link.spec.displayName}"
+                    loading="lazy"
+                    decoding="async"
+                    data-link-avatar
+                  />
+                  <span
+                    class="xhalo-link-fallback"
+                    aria-hidden="true"
+                    th:attr="hidden=${!#strings.isEmpty(link.spec.logo)}"
+                    th:text="${!#strings.isEmpty(link.spec.displayName) ? #strings.substring(link.spec.displayName, 0, 1) : '光'}"
+                  >光</span>
+                </span>
+                <span class="xhalo-link-body">
+                  <span class="xhalo-link-head">
+                    <span class="xhalo-link-name" th:text="${link.spec.displayName}">站点名称</span>
+                    <span class="xhalo-link-visit" aria-hidden="true">登岛 ↗</span>
+                  </span>
+                  <span class="xhalo-link-host" data-link-host></span>
+                  <span
+                    class="xhalo-link-desc"
+                    th:text="${!#strings.isEmpty(link.spec.description) ? link.spec.description : '暂未填写站点简介'}"
+                  >站点简介</span>
+                </span>
+              </a>
+            </div>
+          </section>
+        </th:block>
+      </div>
+
+      <p class="xhalo-empty" data-links-empty hidden>没有找到匹配的站点，换个关键词看看吧。</p>
+    </th:block>
+
+    <p class="xhalo-empty" th:unless="${hasLinks}">请先在 Halo 后台安装并启用「链接管理」插件。</p>
+
+    <div
+      class="xhalo-links-custom entry-content"
+      th:if="${_templateId == 'page' and singlePage != null and singlePage.content != null and !#strings.isEmpty(singlePage.content.content)}"
+      th:utext="${singlePage.content.content}"
+    ></div>
+
+    <section class="xhalo-links-section xhalo-links-feed" th:if="${feed != null and !#lists.isEmpty(feed.items)}">
+      <header class="xhalo-links-section-head">
+        <div>
+          <p class="xhalo-links-sub-eyebrow">RECENT LETTERS</p>
+          <h2 class="xhalo-links-heading">近期来信</h2>
+        </div>
+        <a class="xhalo-links-more" th:href="@{${feedUrl}}">翻阅全部动态 <span aria-hidden="true">→</span></a>
+      </header>
+      <ol class="xhalo-links-timeline">
+        <li
+          class="xhalo-links-tl-item"
+          th:each="item : ${feed.items}"
+          th:with="
+            address=${item?.url},
+            hasLink=${address != null and address matches '(?i)https?://[^\s]+'},
+            date=${item?.publishedAt?.toString()}
+          "
+        >
+          <time
+            class="xhalo-links-tl-date"
+            th:if="${date != null}"
+            th:attr="datetime=${date}"
+            th:text="${#strings.substring(date, 5, 10)}"
+          ></time>
+          <a class="xhalo-links-tl-card" th:href="${hasLink ? address : null}" target="_blank" rel="noopener noreferrer">
+            <span class="xhalo-links-tl-top">
+              <span class="xhalo-links-tl-title" th:text="${item?.title ?: '无标题文章'}">文章标题</span>
+              <span class="xhalo-links-tl-author" th:if="${!#strings.isEmpty(item?.author)}" th:text="${item.author}"></span>
+            </span>
+            <span
+              class="xhalo-links-tl-excerpt"
+              th:if="${!#strings.isEmpty(item?.summary)}"
+              th:text="${item.summary}"
+            ></span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <section class="xhalo-links-section xhalo-links-postcard-wrap">
+      <div class="xhalo-postcard">
+        <div class="xhalo-postcard-stamp" aria-hidden="true">
+          <span>SHIGUANG</span>
+          <b>POST</b>
+        </div>
+
+        <header class="xhalo-postcard-header">
+          <p class="xhalo-links-sub-eyebrow">EXCHANGE A POSTCARD</p>
+          <h2 class="xhalo-links-heading">交换一张拾光邮笺</h2>
+        </header>
+
+        <div class="xhalo-postcard-body">
+          <div class="xhalo-postcard-left">
+            <div class="xhalo-postcard-identity">
+              <span class="xhalo-link-avatar">
+                <img
+                  th:if="${!#strings.isEmpty(cardAvatar)}"
+                  th:src="${cardAvatar}"
+                  th:alt="${cardName}"
+                  loading="lazy"
+                  decoding="async"
+                  data-link-avatar
+                />
+                <span
+                  class="xhalo-link-fallback"
+                  aria-hidden="true"
+                  th:attr="hidden=${!#strings.isEmpty(cardAvatar)}"
+                  th:text="${!#strings.isEmpty(cardName) ? #strings.substring(cardName, 0, 1) : '拾'}"
+                >拾</span>
+              </span>
+              <div class="xhalo-postcard-meta">
+                <strong th:text="${cardName}">拾光印迹</strong>
+                <span class="xhalo-link-host" data-card-host></span>
+                <p th:text="${cardDesc}">记录光影、技术与生活的印迹</p>
+              </div>
+            </div>
+
+            <div class="xhalo-postcard-snippet">
+              <div class="xhalo-postcard-snippet-bar">
+                <div class="xhalo-links-format-tabs" role="tablist" aria-label="名片格式" data-card-formats>
+                  <button type="button" role="tab" data-format="yaml" aria-selected="true">YAML</button>
+                  <button type="button" role="tab" data-format="json" aria-selected="false">JSON</button>
+                  <button type="button" role="tab" data-format="md" aria-selected="false">Markdown</button>
+                  <button type="button" role="tab" data-format="text" aria-selected="false">纯文本</button>
+                </div>
+                <button type="button" class="xhalo-postcard-copy" data-card-copy>复制名片</button>
+              </div>
+              <div class="xhalo-postcard-code" data-card-code></div>
+            </div>
+          </div>
+
+          <div class="xhalo-postcard-divider" aria-hidden="true"></div>
+
+          <div class="xhalo-postcard-right">
+            <h3>互链约定</h3>
+            <ul class="xhalo-links-rule-list">
+              <li>欢迎原创、持续打理的独立博客，申请前请先将本站加入你的友链。</li>
+              <li>站点支持 HTTPS 且能稳定访问，内容真诚健康，无采集搬运。</li>
+              <li>来信请附 <strong>名称、网址、一句话简介、头像链接</strong>（有 RSS 更佳）。</li>
+            </ul>
+            <div class="xhalo-links-apply-actions">
+              <button type="button" class="xhalo-links-apply-btn" data-copy-template>
+                复制申请信模板
+              </button>
+              <a
+                class="xhalo-links-email-btn"
+                th:if="${!#strings.isEmpty(contactEmail)}"
+                th:href="|mailto:${contactEmail}|"
+                th:text="${contactEmail}"
+              ></a>
+            </div>
+            <p class="xhalo-links-toast" data-links-toast role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </xhalo-links>
+</th:block>

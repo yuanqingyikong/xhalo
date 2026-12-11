@@ -1,0 +1,83 @@
+<!-- Template Name: 追番 -->
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{layout :: layout(_title = ~{::title}, _header = null, _content = ~{::content})}">
+<th:block th:fragment="title">
+  <th:block th:text="|${singlePage.spec.title} · ${site.title}|" />
+</th:block>
+
+<th:block th:fragment="content">
+  <xhalo-anime class="xhalo-page" th:with="entries=${theme.config.xhalo_pages?.anime_entries}">
+    <header class="xhalo-page-header">
+      <h1 th:text="${singlePage.spec.title}">追番</h1>
+      <p class="xhalo-count" th:unless="${#lists.isEmpty(entries)}">
+        <span data-anime-count th:text="${#lists.size(entries)}"></span> 部动画
+      </p>
+    </header>
+
+    <div class="xhalo-empty" th:if="${#lists.isEmpty(entries)}">还没有追番记录。</div>
+    <th:block th:unless="${#lists.isEmpty(entries)}">
+      <div class="xhalo-toolbar" data-anime-controls hidden>
+        <div class="xhalo-filters" role="group" aria-label="按观看状态筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="watching" aria-pressed="false">在看</button>
+          <button type="button" data-filter="watched" aria-pressed="false">看过</button>
+          <button type="button" data-filter="wish" aria-pressed="false">想看</button>
+        </div>
+        <div class="xhalo-tools">
+          <input type="search" data-anime-search aria-label="搜索番名" placeholder="搜索番名" />
+          <select data-anime-sort aria-label="排序方式">
+            <option value="default">收藏顺序</option>
+            <option value="score">评分优先</option>
+            <option value="year">年份优先</option>
+          </select>
+          <button type="button" class="xhalo-action" data-anime-random>随机一部</button>
+        </div>
+      </div>
+
+      <div class="xhalo-anime-grid" data-anime-grid>
+        <article class="xhalo-anime-card" th:each="entry : ${entries}"
+                 th:with="state=${entry.state ?: 'wish'}"
+                 th:attr="data-state=${state},data-year=${entry.year},data-score=${entry.score}">
+          <button type="button" class="xhalo-anime-open" data-anime-open disabled
+                  th:attr="aria-label=|查看 ${entry.title}|">
+            <div class="xhalo-poster" th:classappend="${#strings.isEmpty(entry.cover)} ? 'xhalo-poster-empty' : ''">
+              <img th:if="${!#strings.isEmpty(entry.cover)}" th:src="${entry.cover}"
+                   loading="lazy" decoding="async" alt="" />
+              <span class="xhalo-state" th:text="${state == 'watching' ? '在看' : (state == 'watched' ? '看过' : '想看')}"></span>
+            </div>
+            <div class="xhalo-card-text">
+              <h2 th:text="${entry.title}"></h2>
+              <div class="xhalo-card-meta">
+                <span th:if="${entry.year != null and !#strings.isEmpty(entry.year)}" th:text="${entry.year}"></span>
+                <span class="xhalo-score" th:if="${entry.score != null and !#strings.isEmpty(entry.score)}"
+                      th:text="|${entry.score} / 10|"></span>
+              </div>
+            </div>
+          </button>
+          <p data-anime-note hidden th:text="${entry.notes}"></p>
+          <span data-anime-link hidden th:text="${entry.link}"></span>
+        </article>
+      </div>
+
+      <p class="xhalo-empty" data-anime-empty hidden>没有符合条件的动画。</p>
+      <div class="xhalo-load" data-anime-more hidden>
+        <button class="xhalo-action" type="button">加载更多</button>
+      </div>
+
+      <dialog class="xhalo-detail" data-anime-dialog aria-label="动画详情">
+        <form method="dialog">
+          <button class="xhalo-close" aria-label="关闭详情">×</button>
+        </form>
+        <img class="xhalo-detail-cover" data-detail-cover alt="" hidden />
+        <div class="xhalo-detail-body">
+          <p class="xhalo-detail-meta" data-detail-meta></p>
+          <h2 data-detail-title></h2>
+          <p class="xhalo-note" data-detail-note hidden></p>
+          <a data-detail-link target="_blank" rel="noopener noreferrer" hidden>打开作品链接 ↗</a>
+        </div>
+      </dialog>
+    </th:block>
+  </xhalo-anime>
+</th:block>
+</html>

@@ -1,0 +1,28 @@
+<dl xmlns:th="https://www.thymeleaf.org"
+    th:fragment="credit(post)"
+    th:with="postLicense=${#annotations.getOrDefault(post, 'post_license', 'false') == 'true'},
+             themeLicense=${theme.config.post?.post_license == true},
+             defaultLicense=${!postLicense and !themeLicense},
+             licenseText=${postLicense ? #annotations.getOrDefault(post, 'post_license_text', '') : (themeLicense ? theme.config.post.post_license_text : 'CC BY-NC-SA 4.0')},
+             licenseUrl=${postLicense ? #annotations.getOrDefault(post, 'post_license_url', '') : (themeLicense ? theme.config.post.post_license_url : 'https://creativecommons.org/licenses/by-nc-sa/4.0/')},
+             articleUrl=|${site.url}${post.status.permalink}|"
+    class="xhalo-article-credit" aria-label="文章版权信息">
+  <div>
+    <dt><span class="xhalo-credit-icon xhalo-credit-author" aria-hidden="true"></span>本文作者</dt>
+    <dd th:text="${post.owner.displayName}"></dd>
+  </div>
+  <div th:if="${not #strings.isEmpty(post.status.permalink)}">
+    <dt><span class="xhalo-credit-icon xhalo-credit-link" aria-hidden="true"></span>本文链接</dt>
+    <dd><a th:href="${articleUrl}" th:text="${articleUrl}"></a></dd>
+  </div>
+  <div th:if="${not #strings.isEmpty(licenseText) or not #strings.isEmpty(licenseUrl)}">
+    <dt><span class="xhalo-credit-icon xhalo-credit-copyright" aria-hidden="true"></span>本文版权</dt>
+    <dd>
+      <a th:if="${not #strings.isEmpty(licenseUrl)}" th:href="${licenseUrl}"
+         th:text="${#strings.isEmpty(licenseText) ? licenseUrl : licenseText}"
+         target="_blank" rel="license nofollow noopener" itemprop="license"></a>
+      <span th:if="${#strings.isEmpty(licenseUrl)}" th:text="${licenseText}"></span>
+      <span th:if="${defaultLicense}">，转载时请注明原文出处。</span>
+    </dd>
+  </div>
+</dl>

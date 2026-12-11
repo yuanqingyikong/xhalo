@@ -1,0 +1,60 @@
+body {
+  --code-bg: #fdfdfd;
+  --code-ink: #24292e;
+  --code-comment: #6e7781;
+  --code-keyword: #d73a49;
+  --code-number: #9a4400;
+  --code-string: #22863a;
+  --code-type: #005cc5;
+  --code-tag: #032f62;
+  --code-function: #6f42c1;
+  --code-delete: #b31d28;
+  --code-delete-bg: #ffeef0;
+  --code-add: #22863a;
+  --code-add-bg: #f0fff4;
+}
+
+.dark body, body.dark {
+  --code-bg: #1e2027;
+  --code-ink: #c9d1d9;
+  --code-comment: #8b949e;
+  --code-keyword: #ff7b72;
+  --code-number: #ffa657;
+  --code-string: #7ee787;
+  --code-type: #a5d6ff;
+  --code-tag: #79c0ff;
+  --code-function: #d2a8ff;
+  --code-delete: #ffa198;
+  --code-delete-bg: #490202;
+  --code-add: #7ee787;
+  --code-add-bg: #04260f;
+}
+
+.highlight-wrap {
+  color: var(--code-ink);
+  background: var(--code-bg);
+  filter: none;
+  box-shadow: var(--post-list-thumb-box-shadow);
+}
+
+.highlight-wrap .hljs,
+.highlight-wrap code[data-rel]::before {
+  color: var(--code-ink);
+  background: var(--code-bg);
+}
+
+.highlight-wrap code :is(.hljs-comment, .hljs-quote, .hljs-ln-line.hljs-ln-numbers) { color: var(--code-comment); }
+.highlight-wrap code :is(.hljs-keyword, .hljs-doctag, .hljs-selector-tag, .hljs-formula) { color: var(--code-keyword); }
+.highlight-wrap code :is(.hljs-literal, .hljs-number, .hljs-variable, .hljs-template-variable) { color: var(--code-number); }
+.highlight-wrap code :is(.hljs-string, .hljs-regexp, .hljs-meta-string) { color: var(--code-string); }
+.highlight-wrap code :is(.hljs-type, .hljs-built_in, .hljs-attribute) { color: var(--code-type); }
+.highlight-wrap code :is(.hljs-name, .hljs-tag, .hljs-selector-id) { color: var(--code-tag); }
+.highlight-wrap code :is(.hljs-title, .hljs-section, .hljs-class .hljs-title) { color: var(--code-function); }
+.highlight-wrap code .hljs-deletion { color: var(--code-delete); background: var(--code-delete-bg); }
+.highlight-wrap code .hljs-addition { color: var(--code-add); background: var(--code-add-bg); }
+
+.highlight-wrap code .hljs-ln-line::selection,
+.highlight-wrap code .hljs-ln-line span::selection {
+  background: var(--xhalo-selection);
+  color: var(--xhalo-selection-ink);
+}

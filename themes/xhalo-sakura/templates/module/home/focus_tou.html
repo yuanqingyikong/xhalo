@@ -1,0 +1,16 @@
+<th:block th:fragment="focus_tou">
+  <div class="header-tou no-select" th:if="${theme.config.mainScreen.focus_tou == 'avatar'}">
+    <a th:href="${site.url}" aria-label="访问首页">
+      <img th:src="${site.logo ?: #theme.assets('/images/default/avatar.webp')}"
+           th:alt="${site.title}" height="120" width="120" />
+    </a>
+  </div>
+
+  <div class="xhalo-home-heading"
+       th:if="${theme.config.mainScreen.focus_tou == 'glitch-text'}"
+       th:attr="data-cover-filter=${theme.config.mainScreen.focus_img_filter}">
+    <h1 class="xhalo-home-title" th:text="${site.title}"></h1>
+    <p class="xhalo-home-caption" th:if="${!#strings.isEmpty(theme.config.mainScreen.glitch_text)}"
+       th:text="${theme.config.mainScreen.glitch_text}"></p>
+  </div>
+</th:block>

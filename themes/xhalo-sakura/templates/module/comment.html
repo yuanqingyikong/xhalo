@@ -1,0 +1,9 @@
+<th:block th:fragment="comment(group, kind, name)">
+  <xhalo-comment-panel class="comment xhalo-comments"
+       th:unless="${theme.config.others.keep_record_mode}"
+       th:id="${kind == 'Post' ? 'comments' : null}"
+       th:attr="name=${name},kind=${kind},group=${group},data-stylesheet=${#theme.assets('/xhalo/comments.css')}">
+    <h2 class="xhalo-comment-heading">说些什么吧！</h2>
+    <halo:comment th:attr="name=${name},kind=${kind},group=${group}" />
+  </xhalo-comment-panel>
+</th:block>

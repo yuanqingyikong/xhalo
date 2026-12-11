@@ -1,0 +1,132 @@
+    - group: xhalo_pages
+      label: 追番与时光轴
+      formSchema:
+        - $formkit: array
+          name: anime_entries
+          label: 追番收藏
+          value: []
+          itemLabels:
+            - type: text
+              label: $value.title
+          children:
+            - $formkit: text
+              name: title
+              label: 番名
+              validation: required
+            - $formkit: select
+              name: state
+              label: 观看状态
+              value: wish
+              options:
+                - { label: 在看, value: watching }
+                - { label: 看过, value: watched }
+                - { label: 想看, value: wish }
+            - $formkit: attachment
+              name: cover
+              label: 封面
+            - $formkit: number
+              name: year
+              label: 播出年份
+              min: 1900
+              max: 2100
+              step: 1
+            - $formkit: number
+              name: score
+              label: 我的评分（10 分制）
+              min: 0
+              max: 10
+              step: 0.1
+            - $formkit: textarea
+              name: notes
+              label: 简介或观看笔记
+            - $formkit: url
+              name: link
+              label: 作品链接
+        - $formkit: array
+          name: milestones
+          label: 时光轴里程碑
+          value: []
+          itemLabels:
+            - type: text
+              label: $value.date
+            - type: text
+              label: $value.title
+          children:
+            - $formkit: date
+              name: date
+              label: 日期
+              validation: required
+            - $formkit: text
+              name: title
+              label: 标题
+              validation: required
+            - $formkit: textarea
+              name: description
+              label: 内容
+    - group: xhalo_blog
+      label: 字体与页脚
+      formSchema:
+        - $formkit: checkbox
+          name: wenkai
+          label: 使用霞鹜文楷
+          value: true
+          help: 字体由当前站点提供。关闭后使用 Sakura 的字体设置。
+        - $formkit: date
+          name: since
+          label: 建站日期
+          help: 填写后显示站点运行时长。
+        - $formkit: number
+          name: word_count
+          label: 手动文章总字数
+          min: 0
+          step: 1
+          help: 启用 API 扩展包时自动统计总字数。未启用时可在此填写。
+        - $formkit: array
+          name: footer_links
+          label: 页脚快捷链接
+          value:
+            - { title: 文章归档, href: /archives }
+          itemLabels:
+            - type: text
+              label: $value.title
+            - type: text
+              label: $value.href
+          children:
+            - $formkit: text
+              name: title
+              label: 链接名称
+              validation: required
+            - $formkit: text
+              name: href
+              label: 链接地址
+              validation: required
+              help: 可填写站内路径，如 /rss.xml，也可填写完整的 HTTP 或 HTTPS 地址。
+    - group: xhalo_links
+      label: 友链页面
+      formSchema:
+        - $formkit: text
+          name: motto
+          label: 友链页引言
+          value: 在时光的海岸边，拾起彼此亮着的灯火。
+          help: 显示在友链页顶部题头下方的引言文案，留空则隐藏。
+        - $formkit: text
+          name: feed_url
+          label: 友链动态页路径
+          value: /friend-feed
+          help: 点击「查看全部」时跳转的友链动态页面路径。
+        - $formkit: text
+          name: card_name
+          label: 名片站点名称
+          help: 留空时自动使用站点标题。
+        - $formkit: text
+          name: card_desc
+          label: 名片一句话简介
+          help: 留空时自动使用站点副标题。
+        - $formkit: attachment
+          name: card_avatar
+          label: 名片头像
+          help: 留空时自动使用站点 Logo。
+        - $formkit: text
+          name: contact_email
+          label: 友链联系邮箱
+          help: 选填，填写后会在申请须知下方展示邮件联系入口。
